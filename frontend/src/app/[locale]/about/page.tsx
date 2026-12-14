@@ -9,7 +9,7 @@ import { localizeProjects, projectLanguages, visibleProjects } from "@/lib/showc
 import { formatDate } from "@/lib/date";
 import { buildFaq } from "@/lib/faq";
 import { NoTr, withNames } from "@/components/ui/no-translate";
-import { ALT_NAME, ALT_NAME_INLINE, NAME_SPELLINGS } from "@/lib/identity";
+import { ALT_NAME, ALT_NAME_INLINE, NAME_SPELLINGS, SITE_NAME } from "@/lib/identity";
 import photo from "@/components/persona/avatar.webp";
 
 /**
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: {
       type: "profile",
-      siteName: "Antiqa Cəlilova",
+      siteName: SITE_NAME,
       title: t("metaTitle"),
       description,
       url: `/${locale}/about`,
