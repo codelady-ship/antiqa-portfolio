@@ -112,5 +112,5 @@ async function fromGithub(): Promise<Project[]> {
   return out.filter((p): p is Project => !!p);
 }
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://antiqacode.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://antiqa-portfolio.vercel.app").replace(/\/$/, "");
 

@@ -1,16 +1,23 @@
 import { SITE_URL } from "@/lib/data";
-import { JOB_TITLE, NAME_SPELLINGS, PERSON_IMAGE } from "@/lib/identity";
+import { JEPARLA_URL, JOB_TITLE, NAME_SPELLINGS, PERSON_IMAGE, SITE_ALT_NAMES, SITE_NAME } from "@/lib/identity";
 import type { Profile, Project } from "@/lib/types";
 
 /** schema.org Person node shared by the home and /about pages. */
 function personNode(profile: Profile, locale: "az" | "en") {
   const c = profile.contacts;
-  const sameAs = [c.github, c.linkedin, c.instagram && `https://instagram.com/${c.instagram}`, ...(profile.socials ?? []).map((s) => s.url)].filter(Boolean);
+  const sameAs = [
+    ...new Set(
+      [c.github, c.linkedin, c.instagram && `https://www.instagram.com/${c.instagram}/`, ...(profile.socials ?? []).map((s) => s.url), JEPARLA_URL].filter(
+        (u): u is string => !!u,
+      ),
+    ),
+  ];
   return {
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
     name: profile.name,
-    alternateName: NAME_SPELLINGS.filter((n) => n !== profile.name),
+    // the site's slug too, so "antiqa-portfolio" searches tie the site to her
+    alternateName: [...NAME_SPELLINGS.filter((n) => n !== profile.name), SITE_ALT_NAMES[0]],
     jobTitle: JOB_TITLE,
     image: PERSON_IMAGE,
     description: profile.about[locale],
@@ -43,7 +50,7 @@ export function JsonLd({ profile, projects, locale }: { profile: Profile; projec
     "@context": "https://schema.org",
     "@graph": [
       person,
-      { "@type": "WebSite", "@id": `${SITE_URL}/#site`, url: SITE_URL, name: profile.name, inLanguage: ["az", "en"], author: { "@id": `${SITE_URL}/#person` } },
+      { "@type": "WebSite", "@id": `${SITE_URL}/#site`, url: SITE_URL, name: SITE_NAME, alternateName: [...SITE_ALT_NAMES, profile.name], inLanguage: ["az", "en"], author: { "@id": `${SITE_URL}/#person` } },
       {
         "@type": "ProfilePage",
         url: `${SITE_URL}/${locale}`,

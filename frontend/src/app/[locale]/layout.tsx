@@ -10,7 +10,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { DropStaleNoindex } from "@/components/seo/drop-stale-noindex";
 import { routing } from "@/i18n/routing";
 import { getProfile, SITE_URL } from "@/lib/data";
-import { NAME_SPELLINGS } from "@/lib/identity";
+import { NAME_SPELLINGS, SITE_ALT_NAMES, SITE_NAME } from "@/lib/identity";
 import { fontVars } from "../fonts";
 import "../globals.css";
 
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: {
       type: "profile",
-      siteName: "Antiqa Cəlilova",
+      siteName: SITE_NAME,
       title: t("title"),
       description: t("description"),
       url: `/${locale}`,
@@ -53,7 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     authors: [{ name: "Antiqa Cəlilova", url: SITE_URL }],
     creator: "Antiqa Cəlilova",
-    keywords: ["Antiqa Cəlilova", ...NAME_SPELLINGS, "Full Stack Developer", "Backend Developer", "Java", "Spring Boot", "MERN", "React", "Next.js", "Node.js", "Baku", "Azerbaijan", "portfolio"],
+    keywords: ["Antiqa Cəlilova", ...NAME_SPELLINGS, SITE_NAME, ...SITE_ALT_NAMES, "Full Stack Developer", "Backend Developer", "Java", "Spring Boot", "MERN", "React", "Next.js", "Node.js", "Baku", "Azerbaijan", "portfolio"],
     verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
     other: { "darkreader-lock": "true" },
   };
