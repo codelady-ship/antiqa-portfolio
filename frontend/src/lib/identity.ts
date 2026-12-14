@@ -6,6 +6,13 @@ import { SITE_URL } from "./data";
  */
 export const NAME_SPELLINGS = ["Entiqə Cəlilova", "Entiqe Celilova", "Antiqa Celilova", "Antiqa Jalilova", "Antiqa", "antiqacode", "codelady"];
 
+/** The site's own name, as people search for it ("antiqa portfolio", the Vercel project slug). WebSite JSON-LD, title, og:site_name. */
+export const SITE_NAME = "Antiqa Portfolio";
+export const SITE_ALT_NAMES = ["antiqa-portfolio", "Antiqa Cəlilova Portfolio"];
+
+/** Live site of Jeparla, her main project (Jeparla repo docs/deploy.md: SITE_DOMAIN). Person sameAs. */
+export const JEPARLA_URL = "https://jeparla.duckdns.org";
+
 /** Visible alternate spelling, shown in the footer and on /about. */
 export const ALT_NAME = "Entiqə (Entiqe) Cəlilova";
 /** Same, without parentheses, for use inside a parenthetical (meta descriptions). */
